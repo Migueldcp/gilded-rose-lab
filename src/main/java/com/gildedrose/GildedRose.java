@@ -15,6 +15,9 @@ class GildedRose {
                     if (!items[i].name.equals("Sulfuras, Hand of Ragnaros")) {
                         items[i].quality = items[i].quality - 1;
                     }
+                    if(items[i].name.equals("Conjured Mana Cake")){
+                         items[i].quality = items[i].quality - 1;
+                    }
                 }
             } else {
                 if (items[i].quality < 50) {
@@ -47,6 +50,9 @@ class GildedRose {
                             if (!items[i].name.equals("Sulfuras, Hand of Ragnaros")) {
                                 items[i].quality = items[i].quality - 1;
                             }
+                            if(items[i].name.equals("Conjured Mana Cake")){
+                                items[i].quality = items[i].quality - 1;
+                            }
                         }
                     } else {
                         items[i].quality = items[i].quality - items[i].quality;
@@ -56,6 +62,10 @@ class GildedRose {
                         items[i].quality = items[i].quality + 1;
                     }
                 }
+            }
+            
+            if(items[i].quality <0){
+                items[i].quality = 0;
             }
         }
     }
