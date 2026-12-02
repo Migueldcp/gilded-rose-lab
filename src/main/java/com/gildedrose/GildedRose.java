@@ -2,10 +2,11 @@ package com.gildedrose;
 
 class GildedRose 
 {
+    private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
     private static final String AGED_BRIE = "Aged Brie";
     private static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
-    private static final int BACKSTAGE_TRIPLE_INCREASE_DAYS = 6;
-    private static final int BACKSTAGE_DOUBLE_INCREASE_DAYS = 11;
+    private static final int BACKSTAGE_TRIPLE_INCREASE_DAYS = 5;
+    private static final int BACKSTAGE_DOUBLE_INCREASE_DAYS = 10;
     private static final int MIN_QUALITY = 0;
     private static final int MAX_QUALITY = 50;
     Item[] items;
@@ -15,40 +16,39 @@ class GildedRose
         this.items = items;
     }
 
-    public void EndOfDay() 
+    public void updateQuality() 
     {
-        for (int i = 0; i < items.length; i++) 
+        for (Item item : items) 
         {       
-            if (IsLengendary(items[i])) continue;
+            if (IsLengendary(item)) continue;
             
-            UpdateQuality(items[i]);
-            LimitQuality(items[i]);
-            
-            items[i].sellIn -= 1;
+            EndOfDay(item);
         }
     }
 
-    private void UpdateQuality(Item item)
+    private void EndOfDay(Item item)
     {
         if (item.name.equals(AGED_BRIE))
         {
             IncreaseQuality(item, HasPassedSellByDate(item) ? 2 : 1);
-            return;
         }    
-
-        if (item.name.equals(BACKSTAGE_PASS))
+        else if (item.name.equals(BACKSTAGE_PASS))
         { 
             ChangeBackstageQuality(item);
-            return;
         }
-
-        if (IsConjured(item))
+        else if (IsConjured(item))
         {
             DecreaseQuality(item, HasPassedSellByDate(item) ? 4 : 2);
-            return;
         }
+        else
+        {
+            DecreaseQuality(item, HasPassedSellByDate(item) ? 2 : 1);
+        }
+        
+        LimitQuality(item);
+        
+        item.sellIn -= 1;
 
-        DecreaseQuality(item, HasPassedSellByDate(item) ? 2 : 1);
         return;
     }
 
@@ -71,8 +71,8 @@ class GildedRose
     private void ChangeBackstageQuality(Item item) 
     {
         IncreaseQuality(item, 1);
-        if (item.sellIn < BACKSTAGE_DOUBLE_INCREASE_DAYS) IncreaseQuality(item, 1);
-        if (item.sellIn < BACKSTAGE_TRIPLE_INCREASE_DAYS) IncreaseQuality(item, 1);
+        if (item.sellIn <= BACKSTAGE_DOUBLE_INCREASE_DAYS) IncreaseQuality(item, 1);
+        if (item.sellIn <= BACKSTAGE_TRIPLE_INCREASE_DAYS) IncreaseQuality(item, 1);
         if(HasPassedSellByDate(item)) item.quality = MIN_QUALITY;
     }
 
@@ -88,6 +88,6 @@ class GildedRose
 
     private boolean IsLengendary(Item item)
     {
-        return item.name.equals("Sulfuras, Hand of Ragnaros");
+        return item.name.equals(SULFURAS);
     }
 }

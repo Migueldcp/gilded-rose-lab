@@ -242,7 +242,7 @@ class GildedRoseTest {
             Item pass = new Item(BACKSTAGE_PASS, 5, 49);
             GildedRose inn = new GildedRose(new Item[] {vest, brie, sulfuras, pass});
 
-            inn.EndOfDay();
+            inn.updateQuality();
 
             assertItem(vest, 9, 19);
             assertItem(brie, 1, 1);
@@ -254,7 +254,7 @@ class GildedRoseTest {
         void anEmptyInventoryIsNotAProblem() {
             GildedRose inn = new GildedRose(new Item[0]);
 
-            inn.EndOfDay();
+            inn.updateQuality();
 
             assertEquals(0, inn.items.length);
         }
@@ -262,7 +262,7 @@ class GildedRoseTest {
 
     static Item afterOneDay(String name, int sellIn, int quality) {
         Item item = new Item(name, sellIn, quality);
-        new GildedRose(new Item[] {item}).EndOfDay();
+        new GildedRose(new Item[] {item}).updateQuality();
         return item;
     }
 
